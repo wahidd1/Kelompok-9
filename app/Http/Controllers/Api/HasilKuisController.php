@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Api\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\HasilKuis;
+<<<<<<< HEAD
 use App\Models\Pengguna;
+=======
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -15,12 +18,17 @@ class HasilKuisController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+<<<<<<< HEAD
         /** @var Pengguna $pengguna */
         $pengguna = $this->actor($request);
 
         $hasil = HasilKuis::with('kuis:id_kuis,judul,deskripsi')
             ->where('id_pengguna', $pengguna->id_pengguna)
             ->orderByDesc('tanggal')
+=======
+        $hasil = HasilKuis::with('kuis')
+            ->where('id_pengguna', $this->actorId($request))
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
             ->orderByDesc('id_hasil')
             ->get();
 
@@ -29,6 +37,7 @@ class HasilKuisController extends Controller
 
     public function show(Request $request, int $id): JsonResponse
     {
+<<<<<<< HEAD
         /** @var Pengguna $pengguna */
         $pengguna = $this->actor($request);
 
@@ -37,11 +46,17 @@ class HasilKuisController extends Controller
             'jawaban.pertanyaan.pilihan',
             'jawaban.pilihan',
         ])->find($id);
+=======
+        $hasil = HasilKuis::with(['kuis', 'jawaban.pertanyaan.pilihan', 'jawaban.pilihan'])
+            ->where('id_pengguna', $this->actorId($request))
+            ->find($id);
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 
         if (! $hasil) {
             return $this->fail('Hasil kuis tidak ditemukan.', 404);
         }
 
+<<<<<<< HEAD
         if ((int) $hasil->id_pengguna !== (int) $pengguna->id_pengguna) {
             return $this->fail('Forbidden. Anda tidak berhak mengakses hasil kuis ini.', 403);
         }
@@ -71,5 +86,8 @@ class HasilKuisController extends Controller
             'tanggal' => $hasil->tanggal,
             'pembahasan' => $pembahasan,
         ], 'Detail hasil kuis berhasil diambil.');
+=======
+        return $this->ok($hasil, 'Detail hasil kuis berhasil diambil.');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 }

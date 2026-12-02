@@ -15,8 +15,12 @@ class ArtikelController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = Artikel::with('admin:id_admin,username')
+<<<<<<< HEAD
             ->orderByDesc('tanggalPublish')
             ->orderByDesc('id_artikel');
+=======
+            ->orderByDesc('tanggalPublish');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 
         if ($search = trim((string) $request->query('q', ''))) {
             $query->where(function ($q) use ($search) {
@@ -25,6 +29,7 @@ class ArtikelController extends Controller
             });
         }
 
+<<<<<<< HEAD
         if ($request->boolean('all')) {
             return $this->ok($query->get(), 'Daftar artikel berhasil diambil.');
         }
@@ -32,6 +37,9 @@ class ArtikelController extends Controller
         $perPage = min(max((int) $request->query('per_page', 12), 1), 100);
 
         return $this->ok($query->paginate($perPage), 'Daftar artikel berhasil diambil.');
+=======
+        return $this->ok($query->get(), 'Daftar artikel berhasil diambil.');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 
     public function show(int $id): JsonResponse

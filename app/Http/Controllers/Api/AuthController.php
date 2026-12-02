@@ -10,7 +10,12 @@ use App\Services\ApiTokenService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+<<<<<<< HEAD
 use Illuminate\Validation\Rule;
+=======
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 
 class AuthController extends Controller
 {
@@ -22,11 +27,29 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'username' => 'required|string|max:50',
+<<<<<<< HEAD
             'email' => 'required|email|max:255|unique:pengguna,email',
             'password' => 'required|string|min:8',
             'gender' => 'required|in:laki-laki,perempuan',
             'umur' => 'required|integer|min:1|max:150',
             'device_name' => 'nullable|string|max:100',
+=======
+            'email' => 'required|email|unique:pengguna,email',
+            'password' => [
+                'required',
+                'min:8',
+                'confirmed',
+                'regex:/[A-Za-z]/',
+                'regex:/[0-9]/',
+            ],
+            'gender' => 'required|in:laki-laki,perempuan',
+            'umur' => 'required|integer|min:1',
+            'device_name' => 'nullable|string|max:100',
+        ], [
+            'password.min' => 'Password minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak sama.',
+            'password.regex' => 'Password harus mengandung huruf dan angka.',
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
         ]);
 
         $pengguna = Pengguna::create([
@@ -45,13 +68,18 @@ class AuthController extends Controller
             'user' => $pengguna,
             'token' => $issued['plainTextToken'],
             'token_type' => 'Bearer',
+<<<<<<< HEAD
         ], 'Akun berhasil dibuat.');
+=======
+        ], 'Registrasi berhasil.');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 
     public function login(Request $request): JsonResponse
     {
         $credentials = $request->validate([
             'email' => 'required|email',
+<<<<<<< HEAD
             'password' => 'required|string',
             'role' => 'nullable|in:user,admin',
             'device_name' => 'nullable|string|max:100',
@@ -60,10 +88,30 @@ class AuthController extends Controller
         $role = $credentials['role'] ?? 'user';
 
         $akun = $role === 'admin'
+=======
+            'password' => 'required',
+            'role' => 'required|in:user,admin',
+            'device_name' => 'nullable|string|max:100',
+        ]);
+
+        $kunci = Str::lower($credentials['email']).'|'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($kunci, 5)) {
+            $detik = RateLimiter::availableIn($kunci);
+
+            return $this->fail(
+                'Terlalu banyak percobaan. Coba lagi dalam '.$detik.' detik.',
+                429
+            );
+        }
+
+        $akun = $credentials['role'] === 'admin'
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
             ? Admin::where('email', $credentials['email'])->first()
             : Pengguna::where('email', $credentials['email'])->first();
 
         if (! $akun || ! Hash::check($credentials['password'], $akun->password)) {
+<<<<<<< HEAD
             return $this->fail('Email atau password salah.', 401);
         }
 
@@ -71,6 +119,19 @@ class AuthController extends Controller
 
         return $this->ok([
             'role' => $role,
+=======
+            RateLimiter::hit($kunci, 60);
+
+            return $this->fail('Email atau password salah.', 401);
+        }
+
+        RateLimiter::clear($kunci);
+
+        $issued = $this->tokens->issueToken($akun, $credentials['device_name'] ?? 'api');
+
+        return $this->ok([
+            'role' => $credentials['role'],
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
             'user' => $akun,
             'token' => $issued['plainTextToken'],
             'token_type' => 'Bearer',
@@ -85,6 +146,7 @@ class AuthController extends Controller
         ], 'Profil akun berhasil diambil.');
     }
 
+<<<<<<< HEAD
     public function updateMe(Request $request): JsonResponse
     {
         $actor = $this->actor($request);
@@ -126,17 +188,29 @@ class AuthController extends Controller
         ], 'Profil berhasil diperbarui.');
     }
 
+=======
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     public function logout(Request $request): JsonResponse
     {
         $this->accessToken($request)?->delete();
 
+<<<<<<< HEAD
         return $this->ok(null, 'Logout berhasil.');
+=======
+        return $this->ok(null, 'Kamu sudah logout.');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 
     public function logoutAll(Request $request): JsonResponse
     {
+<<<<<<< HEAD
         $this->actor($request)->tokens()->delete();
 
         return $this->ok(null, 'Semua token sesi berhasil dicabut.');
+=======
+        $this->tokens->revokeAllFor($this->actor($request));
+
+        return $this->ok(null, 'Semua sesi berhasil dihentikan.');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 }

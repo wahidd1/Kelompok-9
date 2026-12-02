@@ -5,17 +5,24 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Api\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\HasilKuis;
+<<<<<<< HEAD
 use App\Models\JawabanPengguna;
 use App\Models\Kuis;
 use App\Models\Pengguna;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+=======
+use App\Models\Kuis;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 
 class KuisController extends Controller
 {
     use ApiResponse;
 
+<<<<<<< HEAD
     public function index(Request $request): JsonResponse
     {
         $query = Kuis::with('admin:id_admin,username')
@@ -31,15 +38,28 @@ class KuisController extends Controller
         }
 
         return $this->ok($query->get(), 'Daftar kuis berhasil diambil.');
+=======
+    public function index(): JsonResponse
+    {
+        $kuis = Kuis::withCount('pertanyaan')->orderByDesc('tanggal')->get();
+
+        return $this->ok($kuis, 'Daftar kuis berhasil diambil.');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 
     public function show(int $id): JsonResponse
     {
         $kuis = Kuis::with([
+<<<<<<< HEAD
             'admin:id_admin,username',
             'pertanyaan' => fn ($q) => $q->orderBy('id_pertanyaan'),
             'pertanyaan.pilihan' => fn ($q) => $q->select('id_pilihan', 'id_pertanyaan', 'opsi')->orderBy('id_pilihan'),
         ])->withCount('pertanyaan')->find($id);
+=======
+            'pertanyaan',
+            'pertanyaan.pilihan' => fn ($q) => $q->select('id_pilihan', 'id_pertanyaan', 'opsi'),
+        ])->find($id);
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 
         if (! $kuis) {
             return $this->fail('Kuis tidak ditemukan.', 404);
@@ -50,6 +70,7 @@ class KuisController extends Controller
 
     public function submit(Request $request, int $id): JsonResponse
     {
+<<<<<<< HEAD
         $kuis = Kuis::with([
             'pertanyaan' => fn ($q) => $q->orderBy('id_pertanyaan'),
             'pertanyaan.pilihan' => fn ($q) => $q->orderBy('id_pilihan'),
@@ -209,5 +230,36 @@ class KuisController extends Controller
         }
 
         return $map;
+=======
+        $kuis = Kuis::with('pertanyaan.pilihan')->find($id);
+
+        if (! $kuis || $kuis->pertanyaan->isEmpty()) {
+            return $this->fail('Kuis tidak ditemukan atau belum memiliki soal.', 404);
+        }
+
+        $aturan = [];
+        foreach ($kuis->pertanyaan as $soal) {
+            $aturan['jawaban.'.$soal->id_pertanyaan] = 'required|integer';
+        }
+        $request->validate($aturan, ['required' => 'Semua soal harus dijawab.']);
+
+        $jawaban = $request->input('jawaban', []);
+        foreach ($kuis->pertanyaan as $soal) {
+            $dipilih = (int) ($jawaban[$soal->id_pertanyaan] ?? 0);
+            if (! $soal->pilihan->firstWhere('id_pilihan', $dipilih)) {
+                return $this->fail('Pilihan jawaban tidak valid untuk soal #'.$soal->id_pertanyaan.'.', 422);
+            }
+        }
+
+        $hasil = HasilKuis::simpanDariJawaban(
+            $this->actorId($request),
+            $kuis,
+            $jawaban
+        );
+
+        $hasil->load(['kuis', 'jawaban.pertanyaan.pilihan', 'jawaban.pilihan']);
+
+        return $this->created($hasil, 'Jawaban kuis berhasil disimpan.');
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 }

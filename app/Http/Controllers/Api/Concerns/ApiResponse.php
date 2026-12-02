@@ -43,9 +43,15 @@ trait ApiResponse
         return $request->attributes->get('api_actor');
     }
 
+<<<<<<< HEAD
     protected function optionalActor(Request $request): Admin|Pengguna|null
     {
         return $request->attributes->get('api_actor');
+=======
+    protected function actorId(Request $request): int
+    {
+        return (int) $this->actor($request)->getKey();
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     }
 
     protected function role(Request $request): ?string

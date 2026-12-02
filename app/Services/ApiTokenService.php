@@ -11,8 +11,11 @@ use Illuminate\Support\Str;
 class ApiTokenService
 {
     /**
+<<<<<<< HEAD
      * Issue a new personal access token for an Admin or Pengguna.
      *
+=======
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
      * @return array{plainTextToken: string, accessToken: PersonalAccessToken}
      */
     public function issueToken(
@@ -38,9 +41,12 @@ class ApiTokenService
         ];
     }
 
+<<<<<<< HEAD
     /**
      * Resolve and validate a Bearer token string into a PersonalAccessToken.
      */
+=======
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
     public function resolveToken(?string $bearerToken): ?PersonalAccessToken
     {
         if (! $bearerToken || ! str_contains($bearerToken, '|')) {
@@ -73,4 +79,14 @@ class ApiTokenService
 
         return $token;
     }
+<<<<<<< HEAD
+=======
+
+    public function revokeAllFor(Admin|Pengguna $actor): int
+    {
+        return PersonalAccessToken::where('tokenable_type', $actor::class)
+            ->where('tokenable_id', $actor->getKey())
+            ->delete();
+    }
+>>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 }
