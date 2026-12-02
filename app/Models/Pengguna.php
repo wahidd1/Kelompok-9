@@ -24,4 +24,24 @@ class Pengguna extends Model
     protected $hidden = [
         'password',
     ];
+
+    protected $casts = [
+        'umur' => 'integer',
+        'tanggal_daftar' => 'datetime',
+    ];
+
+    public function tokens()
+    {
+        return $this->morphMany(PersonalAccessToken::class, 'tokenable');
+    }
+
+    public function hasilKuis()
+    {
+        return $this->hasMany(HasilKuis::class, 'id_pengguna', 'id_pengguna');
+    }
+
+    public function feedback()
+    {
+        return $this->hasMany(Feedback::class, 'id_pengguna', 'id_pengguna');
+    }
 }
