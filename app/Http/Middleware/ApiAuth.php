@@ -19,11 +19,7 @@ class ApiAuth
         if (! $token) {
             return response()->json([
                 'success' => false,
-<<<<<<< HEAD
-                'message' => 'Unauthenticated. Token tidak valid atau telah kedaluwarsa.',
-=======
                 'message' => 'Silakan login dulu. Token tidak valid atau telah kedaluwarsa.',
->>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
             ], 401);
         }
 

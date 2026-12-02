@@ -3,61 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-<<<<<<< HEAD
-=======
 use Illuminate\Support\Facades\DB;
->>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 
 class HasilKuis extends Model
 {
     protected $table = 'hasil_kuis';
-<<<<<<< HEAD
-
-    protected $primaryKey = 'id_hasil';
-
-    public $timestamps = false;
-
-    protected $fillable = [
-        'id_pengguna',
-        'id_kuis',
-        'skor',
-        'skor_benar',
-        'skor_salah',
-        'tanggal',
-    ];
-
-    protected $casts = [
-        'skor' => 'integer',
-        'skor_benar' => 'integer',
-        'skor_salah' => 'integer',
-        'tanggal' => 'datetime',
-    ];
-
-    public function pengguna()
-    {
-        return $this->belongsTo(Pengguna::class, 'id_pengguna', 'id_pengguna');
-    }
-=======
     protected $primaryKey = 'id_hasil';
     public $timestamps = false;
 
     protected $fillable = ['id_pengguna', 'id_kuis', 'skor', 'skor_benar', 'skor_salah', 'tanggal'];
 
     protected $casts = ['tanggal' => 'datetime'];
->>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff
 
     public function kuis()
     {
         return $this->belongsTo(Kuis::class, 'id_kuis', 'id_kuis');
     }
 
-<<<<<<< HEAD
-    public function jawaban()
-    {
-        return $this->hasMany(JawabanPengguna::class, 'id_hasil', 'id_hasil');
-    }
-}
-=======
     public function pengguna()
     {
         return $this->belongsTo(Pengguna::class, 'id_pengguna', 'id_pengguna');
@@ -119,4 +81,3 @@ class HasilKuis extends Model
         });
     }
 }
->>>>>>> 6987e6981003590eb0eef46e771be7452263d2ff

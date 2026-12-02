@@ -79,3 +79,91 @@ h1, h2, h3, h4 { color: var(--warna-utama-gelap); }
     transform: scale(0.95);
     transition: transform 0.1s;
 }
+
+/* Tambahan Styling Beranda & Aksen */
+.hero-modern {
+    background: linear-gradient(135deg, var(--warna-utama-gelap) 0%, var(--warna-utama) 55%, #9333ea 100%);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-blob-1, .hero-blob-2 {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.hero-blob-1 { width: 260px; height: 260px; background: rgba(255, 255, 255, 0.08); top: -80px; right: -60px; }
+.hero-blob-2 { width: 160px; height: 160px; background: rgba(255, 255, 255, 0.06); bottom: -50px; left: -40px; }
+
+.badge-glass {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    font-size: 0.85rem;
+}
+
+.hero-visual-box {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 280px;
+}
+
+.hero-visual-icon {
+    width: 96px;
+    height: 96px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 3.2rem;
+}
+
+.text-ungu { color: var(--warna-utama) !important; }
+.badge-ungu-soft { background-color: #efe7fb; color: var(--warna-utama-gelap); }
+.section-nilai { background-color: #f3edfb; }
+
+/* Halaman Daftar Artikel */
+.artikel-header {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.artikel-icon {
+    font-size: 3.5rem;
+    opacity: 0.9;
+    color: #fff;
+}
+
+.artikel-badge {
+    font-size: 0.75rem;
+}
+
+.artikel-bg-1 { background: linear-gradient(135deg, #6f42c1, #9b6dff); }
+.artikel-bg-2 { background: linear-gradient(135deg, #7c3aed, #c084fc); }
+.artikel-bg-3 { background: linear-gradient(135deg, #5b21b6, #8b5cf6); }
+.artikel-bg-4 { background: linear-gradient(135deg, #9333ea, #d8b4fe); }
+.artikel-bg-5 { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+.artikel-bg-6 { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
+
+/* Halaman Detail Artikel */
+.artikel-accent-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--warna-utama-gelap), var(--warna-utama), #a855f7);
+}
+
+.artikel-judul {
+    color: #3b0764;
+    line-height: 1.35;
+}
+
+.artikel-sumber-badge {
+    background-color: #f8f5ff;
+    color: var(--warna-utama-gelap);
+}
+
+.artikel-konten {
+    line-height: 1.9;
+    font-size: 1.05rem;
+    color: #334155;
+}
