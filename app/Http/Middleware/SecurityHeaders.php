@@ -23,6 +23,15 @@ class SecurityHeaders
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
         }
 
+        header_remove('X-Powered-By');
+        $response->headers->remove('X-Powered-By');
+
+        if ($response->isRedirection()) {
+        $response->setContent('');
+        }
+
+        $response->headers->removeCookie('XSRF-TOKEN', '/', null);
+        
         return $response;
     }
 }
