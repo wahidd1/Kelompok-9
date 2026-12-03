@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="{{ asset('assets/fontsource-poppins-5.2.6/poppins.css') }}" integrity="sha384-nwg8gpr+C6TEsKzESgpXYPHaDiwywyr9E3xysc/dQv4kc5m4pH99mMNS4ow45FFa" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('assets/bootstrap-5.3.3/bootstrap.min.css') }}" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('assets/bootstrap-icons-1.11.1/bootstrap-icons.css') }}" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}" integrity="sha384-gU73vTER84dkgXDMZy7xgysfKucgdjqNNb481Zqbe1OMnC4XKz6cr/F/+HBNh3ZL" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 dppl-bg">
 
     {{-- Header --}}
     @include('partials.header')
