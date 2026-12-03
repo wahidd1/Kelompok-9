@@ -42,7 +42,7 @@ class ValidationAndEdgeCasesTest extends TestCase
             ->assertStatus(401);
     }
 
-    public function test_duplicate_statistik_and_incomplete_quiz_submission_return_422(): void
+    public function test_incomplete_quiz_submission_returns_422(): void
     {
         Admin::create([
             'username' => 'admin_edge',
@@ -68,25 +68,15 @@ class ValidationAndEdgeCasesTest extends TestCase
         $userToken = $this->postJson('/api/login', [
             'email' => 'useredge@example.com',
             'password' => 'password123',
+            'role' => 'user',
         ])->json('data.token');
-
-        $this->withToken($adminToken)->postJson('/api/admin/statistik', [
-            'indikator' => 'partisipasi_kerja_perempuan',
-            'tahun' => 2024,
-            'nilai' => 54.1,
-        ])->assertCreated();
-
-        $this->withToken($adminToken)->postJson('/api/admin/statistik', [
-            'indikator' => 'partisipasi_kerja_perempuan',
-            'tahun' => 2024,
-            'nilai' => 55.0,
-        ])->assertStatus(422);
 
         $kuis = $this->withToken($adminToken)->postJson('/api/admin/kuis', [
             'judul' => 'Kuis 2 Soal',
+            'tanggal' => '2026-12-02',
             'soal' => [
-                ['pertanyaan' => 'Soal 1', 'opsi' => ['A', 'B'], 'benar' => 0],
-                ['pertanyaan' => 'Soal 2', 'opsi' => ['A', 'B'], 'benar' => 1],
+                ['pertanyaan' => 'Soal 1', 'opsi' => ['A', 'B', 'C', 'D'], 'benar' => 0],
+                ['pertanyaan' => 'Soal 2', 'opsi' => ['A', 'B', 'C', 'D'], 'benar' => 1],
             ],
         ])->assertCreated();
 

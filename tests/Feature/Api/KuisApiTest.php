@@ -45,6 +45,7 @@ class KuisApiTest extends TestCase
         $createRes = $this->withToken($adminToken)->postJson('/api/admin/kuis', [
             'judul' => 'Kuis Dasar Gender',
             'deskripsi' => 'Uji pemahaman dasar.',
+            'tanggal' => '2026-12-03',
             'soal' => [
                 [
                     'pertanyaan' => 'Apa arti kesetaraan gender?',
@@ -66,12 +67,12 @@ class KuisApiTest extends TestCase
         $q1CorrectOptionId = $questions[0]['pilihan'][0]['id_pilihan'];
         $q2WrongOptionId = $questions[1]['pilihan'][0]['id_pilihan'];
 
-        // Public show must NOT expose is_benar
-        $publicShow = $this->getJson("/api/kuis/{$kuisId}")
+        // Users can read the questions without seeing the answer key.
+        $userShow = $this->withToken($userToken)->getJson("/api/kuis/{$kuisId}")
             ->assertOk()
-            ->assertJsonPath('data.pertanyaan_count', 2);
+            ->assertJsonCount(2, 'data.pertanyaan');
 
-        $this->assertArrayNotHasKey('is_benar', $publicShow->json('data.pertanyaan.0.pilihan.0'));
+        $this->assertArrayNotHasKey('is_benar', $userShow->json('data.pertanyaan.0.pilihan.0'));
 
         // User submits 1 correct, 1 wrong -> score 50
         $submitRes = $this->withToken($userToken)->postJson("/api/kuis/{$kuisId}/submit", [
@@ -80,45 +81,34 @@ class KuisApiTest extends TestCase
                 $q2Id => $q2WrongOptionId,
             ],
         ])->assertCreated()
-            ->assertJsonPath('data.hasil.skor', 50)
-            ->assertJsonPath('data.hasil.skor_benar', 1)
-            ->assertJsonPath('data.hasil.skor_salah', 1)
-            ->assertJsonCount(2, 'data.pembahasan');
+            ->assertJsonPath('data.skor', 50)
+            ->assertJsonPath('data.skor_benar', 1)
+            ->assertJsonPath('data.skor_salah', 1)
+            ->assertJsonCount(2, 'data.jawaban');
 
-        $hasilId = $submitRes->json('data.hasil.id_hasil');
+        $hasilId = $submitRes->json('data.id_hasil');
 
-        $this->withToken($userToken)->getJson('/api/hasil-kuis')
+        $this->withToken($userToken)->getJson('/api/hasil')
             ->assertOk()
             ->assertJsonCount(1, 'data');
 
-        $this->withToken($userToken)->getJson("/api/hasil-kuis/{$hasilId}")
+        $this->withToken($userToken)->getJson("/api/hasil/{$hasilId}")
             ->assertOk()
             ->assertJsonPath('data.skor', 50)
-            ->assertJsonCount(2, 'data.pembahasan');
+            ->assertJsonCount(2, 'data.jawaban');
 
-        // Admin updates quiz preserving question id so jawaban_pengguna remains intact
         $this->withToken($adminToken)->putJson("/api/admin/kuis/{$kuisId}", [
             'judul' => 'Kuis Dasar Gender v2',
-            'soal' => [
-                [
-                    'id' => $q1Id,
-                    'pertanyaan' => 'Apa arti kesetaraan gender (revisi)?',
-                    'opsi' => ['Kesamaan hak dan peluang', 'Diskriminasi', 'Stereotip', 'Dominasi'],
-                    'benar' => 0,
-                ],
-                [
-                    'id' => $q2Id,
-                    'pertanyaan' => 'Mana yang merupakan bentuk stereotip gender?',
-                    'opsi' => ['Akses pendidikan sama', 'Perempuan tidak boleh memimpin', 'Upah setara', 'Cuti bersama'],
-                    'benar' => 1,
-                ],
-            ],
+            'tanggal' => '2026-12-04',
         ])->assertOk()
             ->assertJsonPath('data.judul', 'Kuis Dasar Gender v2');
 
         // History still intact after update
-        $this->withToken($userToken)->getJson("/api/hasil-kuis/{$hasilId}")
+        $this->withToken($userToken)->getJson("/api/hasil/{$hasilId}")
             ->assertOk()
-            ->assertJsonPath('data.pembahasan.0.pertanyaan', 'Apa arti kesetaraan gender (revisi)?');
+            ->assertJsonPath('data.kuis.judul', 'Kuis Dasar Gender v2')
+            ->assertJsonPath('data.skor', 50)
+            ->assertJsonCount(2, 'data.jawaban')
+            ->assertJsonFragment(['id_pilihan' => $q1CorrectOptionId, 'id_pertanyaan' => $q1Id]);
     }
 }

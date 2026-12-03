@@ -38,7 +38,7 @@ class ArtikelApiTest extends TestCase
 
         $this->getJson('/api/artikel?q=Kesetaraan')
             ->assertOk()
-            ->assertJsonPath('data.data.0.id_artikel', $artikelId);
+            ->assertJsonPath('data.0.id_artikel', $artikelId);
 
         $this->getJson("/api/artikel/{$artikelId}")
             ->assertOk()
@@ -46,6 +46,8 @@ class ArtikelApiTest extends TestCase
 
         $this->withToken($token)->putJson("/api/admin/artikel/{$artikelId}", [
             'judul' => 'Memahami Kesetaraan Gender (Revisi)',
+            'konten' => 'Konten revisi tentang hak dan kesempatan yang setara.',
+            'sumber' => 'KemenPPPA',
         ])->assertOk()
             ->assertJsonPath('data.judul', 'Memahami Kesetaraan Gender (Revisi)');
 
