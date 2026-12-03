@@ -3,6 +3,7 @@
 use App\Http\Middleware\ApiAuth;
 use App\Http\Middleware\ApiPeran;
 use App\Http\Middleware\CekPeran;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\TamuSaja;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(SecurityHeaders::class);
         $middleware->alias([
             'peran' => CekPeran::class,
             'tamu' => TamuSaja::class,

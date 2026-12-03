@@ -21,7 +21,7 @@
             <div class="d-flex gap-2">
                 <a href="{{ route('admin.kuis.edit', $item->id_kuis) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                 
-                <form action="{{ route('admin.kuis.destroy', $item->id_kuis) }}" method="POST" onsubmit="return confirm('Hapus kuis ini? Semua soal dan hasil pengguna untuk kuis ini ikut terhapus.')">
+                <form action="{{ route('admin.kuis.destroy', $item->id_kuis) }}" method="POST" data-confirm="Hapus kuis ini? Semua soal dan hasil pengguna untuk kuis ini ikut terhapus.">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
@@ -33,7 +33,7 @@
     @endforelse
 
     {{-- Popup Form Tambah Kuis --}}
-    <div class="modal fade" id="modalKuis" tabindex="-1">
+    <div class="modal fade" id="modalKuis" data-reopen="{{ $errors->any() ? 1 : 0 }}" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content">
                 <form action="{{ route('admin.kuis.store') }}" method="POST">
@@ -44,7 +44,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
-                    <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                    <div class="modal-body kuis-modal-body">
                         @if ($errors->any())
                             <div class="alert alert-danger">
                                 <ul class="mb-0">
@@ -93,32 +93,5 @@
         @include('admin.kuis._soal', ['i' => '__I__'])
     </template>
 
-    <script>
-        let nomorSoal = 1;
-        const daftarSoal = document.getElementById('daftarSoal');
-
-        document.getElementById('btnTambahSoal').addEventListener('click', function () {
-            const html = document.getElementById('tplSoal').innerHTML.replaceAll('__I__', nomorSoal);
-            nomorSoal++;
-            daftarSoal.insertAdjacentHTML('beforeend', html);
-        });
-
-        daftarSoal.addEventListener('click', function (e) {
-            if (!e.target.classList.contains('btn-hapus-soal')) {
-                return;
-            }
-        
-            if (daftarSoal.querySelectorAll('.blok-soal').length > 1) {
-                e.target.closest('.blok-soal').remove();
-            } else {
-                alert('Minimal harus ada 1 soal.');
-            }
-        });
-
-        @if ($errors->any())
-            document.addEventListener('DOMContentLoaded', function () {
-                new bootstrap.Modal(document.getElementById('modalKuis')).show();
-            });
-        @endif
-    </script>
+    <script src="{{ asset('js/admin-kuis.js') }}" integrity="sha384-p9nHVk0/tUvQaS3Stj9bKp3n2aQxNWMkezHVpfH/9wf9l1joZVxcYziM1gBd/Lqb" crossorigin="anonymous"></script>
 @endsection

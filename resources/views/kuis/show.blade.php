@@ -16,7 +16,7 @@
             @csrf
 
         @foreach ($kuis->pertanyaan as $i => $soal)
-            <div class="soal card p-3 mb-3" @if ($i > 0) style="display:none" @endif>
+            <div class="soal card p-3 mb-3" @if ($i > 0) hidden @endif>
                 <p class="mb-3">
                     <b>Soal {{ $i + 1 }} dari {{ $kuis->pertanyaan->count() }}</b><br>
                     {{ $soal->pertanyaan }}
@@ -37,47 +37,10 @@
         @endforeach
 
         <button type="button" id="btnSelanjutnya" class="btn btn-primary">Selanjutnya</button>
-        <button type="submit" id="btnSubmit" class="btn btn-success" style="display:none">Submit</button>
+        <button type="submit" id="btnSubmit" class="btn btn-success" hidden>Submit</button>
     </form>
 
-    <script>
-        const daftarSoal = document.querySelectorAll('.soal');
-        const btnSelanjutnya = document.getElementById('btnSelanjutnya');
-        const btnSubmit = document.getElementById('btnSubmit');
-        let aktif = 0;
-
-        function tampilkan() {
-            daftarSoal.forEach(function (el, i) {
-                el.style.display = (i === aktif) ? 'block' : 'none';
-            });
-
-            const terakhir = (aktif === daftarSoal.length - 1);
-            btnSelanjutnya.style.display = terakhir ? 'none' : 'inline-block';
-            btnSubmit.style.display = terakhir ? 'inline-block' : 'none';
-        }
-
-        function sudahDijawab() {
-            return daftarSoal[aktif].querySelector('input:checked') !== null;
-        }
-
-        btnSelanjutnya.addEventListener('click', function () {
-            if (!sudahDijawab()) {
-                alert('Pilih salah satu jawaban dulu.');
-                return;
-            }
-            aktif++;
-            tampilkan();
-        });
-
-        document.getElementById('formKuis').addEventListener('submit', function (e) {
-            if (!sudahDijawab()) {
-                e.preventDefault();
-                alert('Pilih salah satu jawaban dulu.');
-            }
-        });
-
-        tampilkan();
-    </script>
+    <script src="{{ asset('js/kuis.js') }}" integrity="sha384-NwozRiwFhajUDCcf3ljKHLrbLkCooztXBpL0Ak31TpGvUD3QJWsyV6CHb1U9QkIR" crossorigin="anonymous"></script>
 @endif
 
 @endsection

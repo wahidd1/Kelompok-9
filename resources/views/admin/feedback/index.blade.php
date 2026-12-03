@@ -42,7 +42,7 @@
                         <form action="{{ route('admin.feedback.approve', $item->id_feedback) }}" method="POST" class="d-inline">
                             @csrf
                             @method('PUT') 
-                            <button class="btn btn-sm btn-success" onclick="return confirm('Setujui feedback ini?')">Setujui</button>
+                            <button class="btn btn-sm btn-success" data-confirm="Setujui feedback ini?">Setujui</button>
                         </form>
                     @endunless
                     
@@ -50,7 +50,7 @@
                     <form action="{{ route('admin.feedback.destroy', $item->id_feedback) }}" method="POST" class="d-inline">
                         @csrf
                         @method('DELETE')
-                        <button class="btn btn-sm btn-danger" onclick="return confirm('Hapus feedback ini?')">Hapus</button>
+                        <button class="btn btn-sm btn-danger" data-confirm="Hapus feedback ini?">Hapus</button>
                     </form>
                 </td>
             </tr>

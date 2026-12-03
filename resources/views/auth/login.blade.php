@@ -13,8 +13,8 @@
             @enderror
 
             <div class="btn-group w-100 mb-4">
-                <button type="button" id="tabUser" class="btn btn-primary" onclick="pilihRole('user')">User</button>
-                <button type="button" id="tabAdmin" class="btn btn-outline-primary" onclick="pilihRole('admin')">Admin</button>
+                <button type="button" id="tabUser" class="btn btn-primary">User</button>
+                <button type="button" id="tabAdmin" class="btn btn-outline-primary">Admin</button>
             </div>
 
             <form action="{{ route('login') }}" method="POST">
@@ -37,15 +37,5 @@
     </div>
 </div>
 
-<script>
-function pilihRole(role) {
-    document.getElementById('inputRole').value = role;
-
-    document.getElementById('tabUser').classList.toggle('btn-primary', role === 'user');
-    document.getElementById('tabUser').classList.toggle('btn-outline-primary', role !== 'user');
-
-    document.getElementById('tabAdmin').classList.toggle('btn-primary', role === 'admin');
-    document.getElementById('tabAdmin').classList.toggle('btn-outline-primary', role !== 'admin');
-}
-</script>
+<script src="{{ asset('js/login.js') }}" integrity="sha384-23Lxx0EjbRFU2JILipSEibJikXXdh5U+ixevn1spmiCJWiYy3w7fgzGuoX03MU94" crossorigin="anonymous"></script>
 @endsection

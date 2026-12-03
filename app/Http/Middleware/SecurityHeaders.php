@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class SecurityHeaders
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        if (! $request->isSecure() && ! app()->environment('testing') && (app()->isProduction() || str_starts_with(config('app.url'), 'https://'))) {
+            $origin = preg_replace('#^http://#i', 'https://', rtrim(config('app.url'), '/'));
+            $response = redirect()->away($origin.$request->getRequestUri(), 308);
+        } else {
+            $response = $next($request);
+        }
+
+        $response->headers->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+        $response->headers->set('X-Frame-Options', 'DENY');
+        if ($request->isSecure() && app()->isProduction()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
+        }
+
+        return $response;
+    }
+}

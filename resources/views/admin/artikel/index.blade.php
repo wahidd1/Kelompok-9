@@ -22,7 +22,7 @@
             <a href="{{ route('admin.artikel.edit', $item->id_artikel) }}" class="btn btn-sm btn-outline-primary">Edit</a>
             
             {{-- TOMBOL HAPUS --}}
-            <form action="{{ route('admin.artikel.destroy', $item->id_artikel) }}" method="POST" onsubmit="return confirm('Yakin mau hapus artikel ini?')">
+            <form action="{{ route('admin.artikel.destroy', $item->id_artikel) }}" method="POST" data-confirm="Yakin mau hapus artikel ini?">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
