@@ -4,7 +4,6 @@
 
 @section('content')
 <div class="text-center py-3 mb-4">
-    <span class="dppl-page-badge mb-3">Daftar Artikel</span>
     <h2 class="dppl-artikel-heading mb-2">
         Belajar Melalui<br>Artikel Edukatif
     </h2>

@@ -446,3 +446,18 @@ body.dppl-bg {
 .dppl-table tbody td {
     padding: 0.85rem 1rem;
 }
+
+/* Samakan ukuran tombol aksi (Edit, Setujui, Hapus) di halaman Admin */
+.btn-dppl-primary.btn-sm,
+.dppl-admin-item .btn-sm {
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    min-width: 76px;
+    text-align: center;
+}
+
+.dppl-admin-item form {
+    margin: 0;
+}

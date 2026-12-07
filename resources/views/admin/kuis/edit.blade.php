@@ -3,12 +3,8 @@
 @section('title', 'Edit Kuis')
 
 @section('content')
-<div class="row g-4">
-    <div class="col-lg-3">
-        @include('admin._sidebar')
-    </div>
-
-    <div class="col-lg-9">
+<div class="row justify-content-center">
+    <div class="col-lg-10">
         <div class="dppl-admin-panel">
             <h4 class="fw-bold text-dark mb-4">Edit Kuis</h4>
 

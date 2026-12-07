@@ -10,7 +10,7 @@
 
         <div class="collapse navbar-collapse" id="menuUtama">
             <ul class="navbar-nav mx-auto dppl-nav-pill my-2 my-lg-0">
-                @if (session('login_role') != 'admin')
+                @if (session('login_role') !== 'admin')
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('beranda') ? 'active' : '' }}" href="{{ route('beranda') }}">Beranda</a>
                     </li>

@@ -3,12 +3,8 @@
 @section('title', 'Laporan Admin')
 
 @section('content')
-<div class="row g-4">
-    <div class="col-lg-3">
-        @include('admin._sidebar')
-    </div>
-
-    <div class="col-lg-9">
+<div class="row justify-content-center">
+    <div class="col-lg-10">
         {{-- Kartu Ringkasan --}}
         <div class="row g-3 mb-4">
             <div class="col-6 col-md-3">

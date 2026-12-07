@@ -5,13 +5,9 @@
 @section('content')
 <div class="text-center py-4 mb-4">
     <h2 class="dppl-hero-title-box mb-3">Siap Menguji Pengetahuanmu?</h2>
-    <p class="fw-semibold text-dark mx-auto mb-4 col-lg-7">
+    <p class="fw-semibold text-dark mx-auto mb-0 col-lg-7">
         Kerjakan kuis yang tersedia dan lihat seberapa baik kamu memahami materi yang telah dipelajari.
     </p>
-    <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a href="#daftar-kuis" class="btn btn-dppl-soft px-4">Ambil Kuis</a>
-        <a href="{{ route('artikel.index') }}" class="btn btn-dppl-soft px-4">Baca Artikel</a>
-    </div>
 </div>
 
 <div id="daftar-kuis" class="row g-3 justify-content-center">
