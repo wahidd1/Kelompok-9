@@ -3,16 +3,16 @@
 @section('title', 'Login')
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-sm p-4">
-            <h2 class="text-center mb-4">Login</h2>
+<div class="row justify-content-center align-items-center py-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card dppl-auth-card">
+            <h2 class="text-center dppl-auth-title mb-4">Login</h2>
 
             @error('email')
-                <div class="alert alert-danger">{{ $message }}</div>
+                <div class="alert alert-danger small rounded-3">{{ $message }}</div>
             @enderror
 
-            <div class="btn-group w-100 mb-4">
+            <div class="dppl-auth-tabs mb-4">
                 <button type="button" id="tabUser" class="btn btn-primary">User</button>
                 <button type="button" id="tabAdmin" class="btn btn-outline-primary">Admin</button>
             </div>
@@ -26,12 +26,12 @@
                     <input type="email" name="email" class="form-control" value="{{ old('email') }}">
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label class="form-label">Password</label>
                     <input type="password" name="password" class="form-control">
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">Masuk</button>
+                <button type="submit" class="btn btn-dppl-primary w-100">Masuk</button>
             </form>
         </div>
     </div>

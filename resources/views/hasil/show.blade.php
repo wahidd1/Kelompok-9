@@ -3,39 +3,65 @@
 @section('title', 'Hasil Kuis')
 
 @section('content')
-    <h2 class="mb-3">{{ $hasil->kuis->judul }}</h2>
+<h2 class="text-center fw-bold text-dark mb-4">Hasil Kuis Yang Sudah Kamu Kerjakan</h2>
 
-    <div class="card text-center p-3 mb-4">
-        <div>Skor</div>
-        <div class="display-4">{{ $hasil->skor }}</div>
-        <small class="text-muted">{{ $hasil->skor_benar }} benar, {{ $hasil->skor_salah }} salah</small>
-    </div>
+<div class="row g-4 align-items-stretch">
+    {{-- Kolom Kiri: Kartu Skor (DPPL Gambar 7) --}}
+    <div class="col-lg-4">
+        <div class="card dppl-card p-4 text-center h-100 d-flex flex-column justify-content-center">
+            <h3 class="fw-bold text-dark mb-1">Skor</h3>
+            <p class="text-muted small mb-2">{{ $hasil->kuis->judul }}</p>
 
-    <h4 class="mb-3">Hasil dan Pembahasan</h4>
+            <div class="dppl-score-circle">
+                {{ $hasil->skor }}
+            </div>
 
-    @foreach ($hasil->jawaban as $no => $item)
-        <div class="card p-3 mb-2">
-            <p class="mb-1">
-            <b>{{ $no + 1 }}. {{ $item->pertanyaan->pertanyaan }}</b></p>
-            <p class="mb-1">
-                Jawabanmu: {{ $item->pilihan->opsi }}
-                @if ($item->pilihan->is_benar)
-                    <span class="badge bg-success">Benar</span>
-                @else
-                    <span class="badge bg-danger">Salah</span>
-                @endif
-            </p>
-            
-            @unless ($item->pilihan->is_benar)
-                <p class="mb-0 text-muted">
-                Jawaban yang benar: {{ $item->pertanyaan->pilihan->firstWhere('is_benar', true)?->opsi }}
-                </p>
-            @endunless
+            <div class="d-flex justify-content-center gap-3 mt-2">
+                <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
+                    {{ $hasil->skor_benar }} Benar
+                </span>
+                <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill">
+                    {{ $hasil->skor_salah }} Salah
+                </span>
+            </div>
         </div>
-    @endforeach
-
-    <div class="mt-3">
-        <a href="{{ route('kuis.show', $hasil->id_kuis) }}" class="btn btn-danger">Ulangi Kuis</a>
-        <a href="{{ route('hasil.index') }}" class="btn btn-outline-secondary">Kembali ke Daftar Hasil</a>
     </div>
+
+    {{-- Kolom Kanan: Kartu Hasil & Pembahasan --}}
+    <div class="col-lg-8">
+        <div class="card dppl-card p-4 h-100 d-flex flex-column">
+            <h4 class="fw-bold text-dark mb-3">Hasil & Pembahasan</h4>
+
+            <div class="dppl-pembahasan-box flex-grow-1 mb-3">
+                @foreach ($hasil->jawaban as $no => $item)
+                    <div class="dppl-pembahasan-item">
+                        <p class="fw-semibold text-dark mb-1">
+                            {{ $no + 1 }}. {{ $item->pertanyaan->pertanyaan }}
+                        </p>
+                        <p class="small mb-1">
+                            Jawabanmu: <strong>{{ $item->pilihan->opsi }}</strong>
+                            @if ($item->pilihan->is_benar)
+                                <span class="badge bg-success ms-1">Benar</span>
+                            @else
+                                <span class="badge bg-danger ms-1">Salah</span>
+                            @endif
+                        </p>
+
+                        @unless ($item->pilihan->is_benar)
+                            <p class="small text-muted mb-0">
+                                Jawaban yang benar:
+                                <strong>{{ $item->pertanyaan->pilihan->firstWhere('is_benar', true)?->opsi }}</strong>
+                            </p>
+                        @endunless
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ route('kuis.show', $hasil->id_kuis) }}" class="btn btn-danger rounded-3 px-4">Ulangi</a>
+                <a href="{{ route('hasil.index') }}" class="btn btn-dppl-primary px-4">Daftar Hasil</a>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
