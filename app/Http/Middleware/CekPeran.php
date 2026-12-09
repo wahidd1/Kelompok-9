@@ -10,7 +10,7 @@ class CekPeran
 {
     public function handle(Request $request, Closure $next, string $peran): Response
     {
-        // 1. Authentication: sudah login atau belum?
+        // 1. Authentication: sudah login atau belum??
         if (! session()->has('login_role')) {
             return redirect()->route('login')->with('error', 'Silakan login dulu.');
         }
