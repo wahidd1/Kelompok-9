@@ -1,0 +1,463 @@
+/* =========================================
+   EDUKASI KESETARAAN GENDER - TEMA DPPL
+   ========================================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #1f2937;
+}
+
+body.dppl-bg {
+    background-color: #ffffff;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.42) 0%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 100% 85%, rgba(124, 58, 237, 0.38) 0%, rgba(255, 255, 255, 0) 45%);
+    background-attachment: fixed;
+}
+
+/* --- Tombol Utama DPPL --- */
+.btn-dppl-primary {
+    background-color: #3b07f5;
+    border: none;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 0.65rem 1.2rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-dppl-primary:hover,
+.btn-dppl-primary:focus {
+    background-color: #2c00cc;
+    color: #ffffff;
+}
+
+.btn-dppl-soft {
+    background-color: #7c4dff;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 0.55rem 1.35rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-dppl-soft:hover,
+.btn-dppl-soft:focus {
+    background-color: #6334e3;
+    color: #ffffff;
+}
+
+/* --- Navbar Pill (DPPL Gambar 3-5) --- */
+.dppl-navbar {
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+    padding: 0.85rem 0;
+}
+
+.dppl-brand {
+    color: #5b35d5 !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+}
+
+.dppl-nav-pill {
+    background-color: #7c4dff;
+    border-radius: 50px;
+    padding: 5px 8px;
+    box-shadow: 0 6px 18px rgba(124, 77, 255, 0.25);
+    gap: 4px;
+}
+
+.dppl-nav-pill .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 50px;
+    padding: 0.45rem 1.15rem !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.dppl-nav-pill .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dppl-nav-pill .nav-link.active {
+    background-color: #ffffff !important;
+    color: #5b35d5 !important;
+    font-weight: 600;
+}
+
+/* --- Kartu & Form Umum (Auth, User, Admin) --- */
+.dppl-card,
+.dppl-auth-card,
+.dppl-admin-panel {
+    background-color: #eaedff;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(111, 66, 193, 0.1);
+}
+
+.dppl-auth-card {
+    padding: 2.5rem 2.2rem;
+}
+
+.dppl-auth-title {
+    color: #111827;
+    font-weight: 700;
+    font-size: 1.75rem;
+}
+
+.dppl-auth-card .form-label,
+.dppl-form .form-label {
+    color: #1f2937;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.dppl-auth-card .form-control,
+.dppl-auth-card .form-select,
+.dppl-form .form-control,
+.dppl-form .form-select {
+    background-color: #f8f9ff;
+    border: 1px solid #e2e6fa;
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+}
+
+.dppl-auth-card .form-control:focus,
+.dppl-form .form-control:focus {
+    background-color: #ffffff;
+    border-color: #6f42c1;
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.15);
+}
+
+.dppl-auth-tabs {
+    background-color: #ffffff;
+    border-radius: 50px;
+    padding: 5px;
+    display: flex;
+    gap: 4px;
+}
+
+.dppl-auth-tabs .btn {
+    flex: 1;
+    border: none !important;
+    border-radius: 50px !important;
+    font-weight: 500;
+}
+
+.dppl-auth-tabs .btn-primary {
+    background-color: #7c4dff !important;
+    color: #ffffff !important;
+}
+
+.dppl-auth-tabs .btn-outline-primary {
+    background-color: transparent !important;
+    color: #1f2937 !important;
+}
+
+/* --- Beranda & Artikel (DPPL Gambar 3-4) --- */
+.dppl-beranda-hero {
+    min-height: 68vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.dppl-hero-title-box {
+    display: inline-block;
+    background-color: rgba(124, 77, 255, 0.22);
+    color: #ffffff;
+    text-shadow: 0 1px 6px rgba(91, 53, 213, 0.35);
+    padding: 0.75rem 1.75rem;
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+.dppl-beranda-subtitle {
+    color: #1e1b4b;
+    font-weight: 700;
+    font-size: 1.45rem;
+    line-height: 1.5;
+    max-width: 720px;
+}
+
+.dppl-page-badge {
+    display: inline-block;
+    background-color: #7c4dff;
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 0.45rem 1.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.dppl-artikel-heading {
+    color: #1e293b;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.dppl-artikel-card {
+    background-color: #eaedff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(111, 66, 193, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.dppl-artikel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(111, 66, 193, 0.18);
+    color: inherit;
+}
+
+.dppl-artikel-thumb {
+    background-color: #ffffff;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    color: #7c4dff;
+}
+
+.dppl-artikel-date {
+    color: #0d9488;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.dppl-artikel-konten {
+    color: #1f2937;
+    line-height: 1.85;
+}
+
+/* --- Kuis & Hasil Kuis (DPPL Gambar 5-7) --- */
+.dppl-quiz-outer {
+    background-color: #7c4dff;
+    border-radius: 22px;
+    padding: 1.75rem;
+    box-shadow: 0 14px 32px rgba(124, 77, 255, 0.25);
+}
+
+.dppl-quiz-inner {
+    background-color: #f4f5ff;
+    border-radius: 16px;
+    padding: 1.75rem;
+}
+
+.dppl-option-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dppl-option-card {
+    display: block;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dppl-option-card:hover {
+    background-color: #334155;
+    transform: translateY(-2px);
+}
+
+.dppl-option-input:checked + .dppl-option-card {
+    background-color: #3b07f5;
+    border-color: #c4b5fd;
+}
+
+.dppl-option-letter {
+    display: inline-block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: #c4b5fd;
+}
+
+.dppl-option-input:checked + .dppl-option-card .dppl-option-letter {
+    color: #ffffff;
+}
+
+.dppl-score-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background-color: #7c4dff;
+    color: #ffffff;
+    border: 10px solid #ffffff;
+    box-shadow: 0 10px 25px rgba(124, 77, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.25rem;
+    font-weight: 700;
+    margin: 1.25rem auto;
+}
+
+.dppl-pembahasan-box {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 1.25rem;
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+.dppl-pembahasan-item {
+    background-color: #f8f9ff;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid #7c4dff;
+}
+
+/* --- Halaman Admin (DPPL Gambar 8-13) --- */
+.dppl-admin-sidebar {
+    background-color: #eaedff;
+    border-radius: 20px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 8px 22px rgba(111, 66, 193, 0.08);
+}
+
+.dppl-side-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    border-radius: 50px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.dppl-side-btn:hover {
+    background-color: #f4f5ff;
+    color: #5b35d5;
+}
+
+.dppl-side-btn.active {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+.dppl-admin-panel {
+    padding: 1.75rem;
+}
+
+.dppl-admin-inner {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.dppl-admin-item {
+    background-color: #eaedff;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dppl-modal {
+    background-color: #eaedff;
+    border-radius: 20px;
+    border: none;
+}
+
+.kuis-modal-body {
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.dppl-stat-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 6px 16px rgba(111, 66, 193, 0.08);
+}
+
+.dppl-stat-num {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #5b35d5;
+}
+
+.dppl-admin-tabs {
+    background-color: #eaedff;
+    border-radius: 14px;
+    padding: 5px;
+    gap: 4px;
+}
+
+.dppl-admin-tabs .nav-link {
+    color: #1e293b;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+}
+
+.dppl-admin-tabs .nav-link.active {
+    background-color: #ffffff;
+    color: #3b07f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.dppl-table thead {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+.dppl-table thead th {
+    font-weight: 600;
+    padding: 0.85rem 1rem;
+    border: none;
+}
+
+.dppl-table tbody td {
+    padding: 0.85rem 1rem;
+}
+
+/* Samakan ukuran tombol aksi (Edit, Setujui, Hapus) di halaman Admin */
+.btn-dppl-primary.btn-sm,
+.dppl-admin-item .btn-sm {
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    min-width: 76px;
+    text-align: center;
+}
+
+.dppl-admin-item form {
+    margin: 0;
+}

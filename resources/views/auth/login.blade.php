@@ -3,22 +3,18 @@
 @section('title', 'Login')
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-sm p-4">
-            <h2 class="text-center mb-4">Login</h2>
+<div class="row justify-content-center align-items-center py-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card dppl-auth-card">
+            <h2 class="text-center dppl-auth-title mb-4">Login</h2>
 
             @error('email')
-                <div class="alert alert-danger">{{ $message }}</div>
+                <div class="alert alert-danger small rounded-3">{{ $message }}</div>
             @enderror
 
-            @if (session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
-
-            <div class="btn-group w-100 mb-4">
-                <button type="button" id="tabUser" class="btn btn-primary" onclick="pilihRole('user')">User</button>
-                <button type="button" id="tabAdmin" class="btn btn-outline-primary" onclick="pilihRole('admin')">Admin</button>
+            <div class="dppl-auth-tabs mb-4">
+                <button type="button" id="tabUser" class="btn btn-primary">User</button>
+                <button type="button" id="tabAdmin" class="btn btn-outline-primary">Admin</button>
             </div>
 
             <form action="{{ route('login') }}" method="POST">
@@ -30,26 +26,16 @@
                     <input type="email" name="email" class="form-control" value="{{ old('email') }}">
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label class="form-label">Password</label>
                     <input type="password" name="password" class="form-control">
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">Masuk</button>
+                <button type="submit" class="btn btn-dppl-primary w-100">Masuk</button>
             </form>
         </div>
     </div>
 </div>
 
-<script>
-function pilihRole(role) {
-    document.getElementById('inputRole').value = role;
-
-    document.getElementById('tabUser').classList.toggle('btn-primary', role === 'user');
-    document.getElementById('tabUser').classList.toggle('btn-outline-primary', role !== 'user');
-
-    document.getElementById('tabAdmin').classList.toggle('btn-primary', role === 'admin');
-    document.getElementById('tabAdmin').classList.toggle('btn-outline-primary', role !== 'admin');
-}
-</script>
+<script src="{{ asset('js/login.js') }}" integrity="sha384-23Lxx0EjbRFU2JILipSEibJikXXdh5U+ixevn1spmiCJWiYy3w7fgzGuoX03MU94" crossorigin="anonymous"></script>
 @endsection
