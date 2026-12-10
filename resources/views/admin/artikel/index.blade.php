@@ -35,6 +35,12 @@
                     <div class="text-center text-muted py-4">Belum ada artikel.</div>
                 @endforelse
             </div>
+
+            @if ($artikel->hasPages())
+                <div class="d-flex justify-content-center mt-4">
+                    {{ $artikel->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </div>
