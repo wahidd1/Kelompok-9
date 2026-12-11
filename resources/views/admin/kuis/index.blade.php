@@ -35,6 +35,12 @@
                     <div class="text-center text-muted py-4">Belum ada kuis.</div>
                 @endforelse
             </div>
+
+            @if ($kuis->hasPages())
+                <div class="d-flex justify-content-center mt-4">
+                    {{ $kuis->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </div>

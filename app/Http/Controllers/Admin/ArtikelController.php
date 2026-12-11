@@ -10,7 +10,9 @@ class ArtikelController extends Controller
 {
     public function index()
     {
-        $artikel = Artikel::orderByDesc('tanggalPublish')->get();
+        $artikel = Artikel::orderByDesc('tanggalPublish')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.artikel.index', compact('artikel'));
     }

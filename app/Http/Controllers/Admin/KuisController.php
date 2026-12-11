@@ -8,9 +8,12 @@ use Illuminate\Http\Request;
 
 class KuisController extends Controller
 {
-    public function index()
+public function index()
     {
-        $kuis = Kuis::withCount('pertanyaan')->orderByDesc('tanggal')->get();
+        $kuis = Kuis::withCount('pertanyaan')
+            ->orderByDesc('tanggal')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.kuis.index', compact('kuis'));
     }
